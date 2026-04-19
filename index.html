@@ -1,0 +1,2526 @@
+X<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rizal Reviewer — Lessons 5, 6, 7 & 8</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0d0a07;
+        --bg2: #141009;
+        --bg3: #1c160f;
+        --gold: #c9a84c;
+        --gold2: #e8c97a;
+        --cream: #f5ead8;
+        --amber: #d4862a;
+        --rust: #8b3a1a;
+        --text: #e8dcc8;
+        --muted: #8a7d6a;
+        --correct: #4a7c59;
+        --wrong: #7c3a3a;
+        --correct-bg: #1a2e22;
+        --wrong-bg: #2e1a1a;
+        --accent: #c9a84c;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Crimson Pro", serif;
+        font-size: 18px;
+        line-height: 1.7;
+        min-height: 100vh;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .header {
+        position: relative;
+        padding: 60px 40px 40px;
+        border-bottom: 1px solid rgba(201, 168, 76, 0.3);
+        background: linear-gradient(
+          180deg,
+          rgba(30, 20, 10, 0.9) 0%,
+          transparent 100%
+        );
+        text-align: center;
+        overflow: hidden;
+      }
+
+      .header::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 600px;
+        height: 300px;
+        background: radial-gradient(
+          ellipse,
+          rgba(201, 168, 76, 0.12) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      .header-tag {
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 4px;
+        color: var(--gold);
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+
+      h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 900;
+        color: var(--gold2);
+        line-height: 1.1;
+        margin-bottom: 12px;
+        text-shadow: 0 0 40px rgba(201, 168, 76, 0.3);
+      }
+
+      .header-sub {
+        font-family: "Crimson Pro", serif;
+        font-style: italic;
+        font-size: 1.2rem;
+        color: var(--muted);
+        margin-bottom: 30px;
+      }
+
+      .nav {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        padding: 20px 40px;
+        border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+        position: sticky;
+        top: 0;
+        background: rgba(13, 10, 7, 0.97);
+        backdrop-filter: blur(12px);
+        z-index: 100;
+      }
+
+      .nav-btn {
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 8px 16px;
+        border: 1px solid rgba(201, 168, 76, 0.3);
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        transition: all 0.2s;
+        border-radius: 2px;
+      }
+
+      .nav-btn:hover,
+      .nav-btn.active {
+        background: var(--gold);
+        color: var(--bg);
+        border-color: var(--gold);
+      }
+
+      .main {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 40px 24px 80px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .section {
+        display: none;
+      }
+      .section.active {
+        display: block;
+      }
+
+      .notes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 24px;
+        margin-top: 8px;
+      }
+
+      .note-card {
+        background: var(--bg3);
+        border: 1px solid rgba(201, 168, 76, 0.2);
+        border-radius: 4px;
+        padding: 28px;
+        position: relative;
+        overflow: hidden;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+        animation: fadeUp 0.4s ease both;
+      }
+
+      .note-card:hover {
+        border-color: rgba(201, 168, 76, 0.5);
+        box-shadow: 0 0 30px rgba(201, 168, 76, 0.07);
+      }
+
+      .note-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--gold), transparent);
+      }
+
+      .note-label {
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 3px;
+        color: var(--gold);
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+
+      .note-card h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.25rem;
+        color: var(--gold2);
+        margin-bottom: 14px;
+        font-weight: 700;
+      }
+
+      .note-card p,
+      .note-card li {
+        font-size: 0.95rem;
+        color: var(--text);
+        line-height: 1.65;
+        margin-bottom: 8px;
+      }
+
+      .note-card ul {
+        padding-left: 18px;
+      }
+      .note-card li::marker {
+        color: var(--gold);
+      }
+
+      .note-highlight {
+        background: rgba(201, 168, 76, 0.12);
+        border-left: 3px solid var(--gold);
+        padding: 12px 16px;
+        margin: 12px 0;
+        border-radius: 0 3px 3px 0;
+        font-style: italic;
+        font-size: 0.92rem;
+        color: var(--cream);
+      }
+
+      .lesson-header {
+        font-family: "Playfair Display", serif;
+        font-size: 1.6rem;
+        color: var(--gold2);
+        margin: 40px 0 6px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(201, 168, 76, 0.25);
+      }
+
+      .lesson-header:first-child {
+        margin-top: 0;
+      }
+
+      .lesson-desc {
+        color: var(--muted);
+        font-style: italic;
+        margin-bottom: 20px;
+        font-size: 0.95rem;
+      }
+
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        color: var(--gold2);
+        margin-bottom: 8px;
+      }
+
+      .section-desc {
+        color: var(--muted);
+        font-style: italic;
+        margin-bottom: 32px;
+        font-size: 1rem;
+      }
+
+      /* Quiz */
+      .quiz-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 32px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+      }
+
+      .quiz-progress-text {
+        font-family: "Space Mono", monospace;
+        font-size: 13px;
+        color: var(--gold);
+      }
+
+      .quiz-score-display {
+        font-family: "Space Mono", monospace;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.07);
+        border-radius: 2px;
+        margin-bottom: 32px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--gold), var(--amber));
+        border-radius: 2px;
+        transition: width 0.4s ease;
+      }
+
+      .question-card {
+        background: var(--bg3);
+        border: 1px solid rgba(201, 168, 76, 0.15);
+        border-radius: 4px;
+        padding: 32px;
+        margin-bottom: 20px;
+        transition: border-color 0.2s;
+        animation: fadeUp 0.3s ease both;
+      }
+
+      .question-card.answered-correct {
+        border-color: var(--correct);
+        background: var(--correct-bg);
+      }
+      .question-card.answered-wrong {
+        border-color: var(--wrong);
+        background: var(--wrong-bg);
+      }
+
+      .q-num {
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 3px;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+
+      .q-text {
+        font-family: "Crimson Pro", serif;
+        font-size: 1.1rem;
+        color: var(--cream);
+        margin-bottom: 20px;
+        line-height: 1.6;
+      }
+
+      .options {
+        display: grid;
+        gap: 10px;
+      }
+
+      .option-btn {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        width: 100%;
+        padding: 14px 18px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(201, 168, 76, 0.15);
+        border-radius: 3px;
+        color: var(--text);
+        font-family: "Crimson Pro", serif;
+        font-size: 1rem;
+        cursor: pointer;
+        text-align: left;
+        transition: all 0.18s;
+        line-height: 1.5;
+      }
+
+      .option-btn:hover:not(:disabled) {
+        background: rgba(201, 168, 76, 0.1);
+        border-color: rgba(201, 168, 76, 0.4);
+        color: var(--cream);
+      }
+
+      .option-btn .letter {
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        color: var(--gold);
+        min-width: 18px;
+        margin-top: 2px;
+      }
+
+      .option-btn.correct {
+        background: rgba(74, 124, 89, 0.3);
+        border-color: var(--correct);
+        color: #a8d4b4;
+      }
+      .option-btn.wrong {
+        background: rgba(124, 58, 58, 0.3);
+        border-color: var(--wrong);
+        color: #d4a0a0;
+      }
+      .option-btn:disabled {
+        cursor: default;
+      }
+
+      .feedback {
+        margin-top: 14px;
+        padding: 12px 16px;
+        border-radius: 3px;
+        font-size: 0.92rem;
+        font-style: italic;
+        display: none;
+      }
+
+      .feedback.show {
+        display: block;
+      }
+      .feedback.correct {
+        background: rgba(74, 124, 89, 0.2);
+        color: #a8d4b4;
+        border-left: 3px solid var(--correct);
+      }
+      .feedback.wrong {
+        background: rgba(124, 58, 58, 0.2);
+        color: #d4a0a0;
+        border-left: 3px solid var(--wrong);
+      }
+
+      .results-panel {
+        display: none;
+        text-align: center;
+        padding: 60px 40px;
+        background: var(--bg3);
+        border: 1px solid rgba(201, 168, 76, 0.3);
+        border-radius: 4px;
+        margin-top: 24px;
+      }
+
+      .results-panel.show {
+        display: block;
+      }
+
+      .results-score {
+        font-family: "Playfair Display", serif;
+        font-size: 5rem;
+        color: var(--gold2);
+        line-height: 1;
+        margin-bottom: 12px;
+      }
+
+      .results-label {
+        font-family: "Space Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 3px;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin-bottom: 24px;
+      }
+
+      .results-grade {
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        font-style: italic;
+        color: var(--amber);
+        margin-bottom: 32px;
+      }
+
+      .btn-primary {
+        font-family: "Space Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        padding: 14px 36px;
+        background: var(--gold);
+        color: var(--bg);
+        border: none;
+        border-radius: 2px;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-weight: 700;
+      }
+
+      .btn-primary:hover {
+        background: var(--gold2);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(201, 168, 76, 0.3);
+      }
+
+      .btn-secondary {
+        font-family: "Space Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 12px 28px;
+        background: transparent;
+        color: var(--gold);
+        border: 1px solid var(--gold);
+        border-radius: 2px;
+        cursor: pointer;
+        transition: all 0.2s;
+        margin-left: 12px;
+      }
+
+      .btn-secondary:hover {
+        background: rgba(201, 168, 76, 0.1);
+      }
+
+      /* Quiz filter tabs */
+      .quiz-filter {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+      }
+
+      .filter-btn {
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 7px 14px;
+        border: 1px solid rgba(201, 168, 76, 0.3);
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        border-radius: 2px;
+        transition: all 0.2s;
+      }
+
+      .filter-btn.active,
+      .filter-btn:hover {
+        background: rgba(201, 168, 76, 0.15);
+        color: var(--gold);
+        border-color: var(--gold);
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .note-card:nth-child(2) {
+        animation-delay: 0.05s;
+      }
+      .note-card:nth-child(3) {
+        animation-delay: 0.1s;
+      }
+      .note-card:nth-child(4) {
+        animation-delay: 0.15s;
+      }
+      .note-card:nth-child(5) {
+        animation-delay: 0.2s;
+      }
+      .note-card:nth-child(6) {
+        animation-delay: 0.25s;
+      }
+
+      @media (max-width: 600px) {
+        .header {
+          padding: 40px 20px 30px;
+        }
+        .nav {
+          padding: 12px;
+        }
+        .main {
+          padding: 24px 16px 60px;
+        }
+        .note-card,
+        .question-card {
+          padding: 20px;
+        }
+        .results-score {
+          font-size: 3.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="header-tag">Philippine History · Rizal Course Reviewer</div>
+      <h1>Life & Works of José Rizal</h1>
+      <div class="header-sub">
+        Lessons 5–8 · Calamba · Biñan · Ateneo · UST &nbsp;|&nbsp; Notes +
+        100-Item Quiz
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-btn active" onclick="showSection('notes', this)">
+        📜 Study Notes
+      </button>
+      <button class="nav-btn" onclick="showSection('quiz', this)">
+        📝 100-Item Quiz
+      </button>
+    </nav>
+
+    <div class="main">
+      <!-- ══════════════════════════════════════════
+       NOTES SECTION
+  ══════════════════════════════════════════ -->
+      <div id="notes" class="section active">
+        <div class="section-title">Study Notes</div>
+        <div class="section-desc">
+          Comprehensive review covering Rizal's formative years in Calamba,
+          early schooling in Biñan, college at Ateneo Municipal, and university
+          years at UST.
+        </div>
+
+        <!-- LESSONS 5 & 6 -->
+        <div class="lesson-header">Lessons 5 & 6 — Calamba & Biñan</div>
+        <div class="lesson-desc">
+          Rizal's birth, family, childhood, and early education.
+        </div>
+
+        <div class="notes-grid">
+          <div class="note-card">
+            <div class="note-label">Lesson 5 · Context</div>
+            <h3>Calamba at Rizal's Birth</h3>
+            <p>
+              Calamba, Laguna was located between
+              <strong>Laguna de Bay</strong> and <strong>Mt. Makiling</strong> —
+              a naturally sheltered valley ideal for sugar cane agriculture.
+            </p>
+            <p>
+              The <strong>Dominican friars</strong> owned most of Calamba's land
+              through the <em>Hacienda de San Juan Bautista</em>. By 1895,
+              income exceeded 40,000 pesos annually.
+            </p>
+            <div class="note-highlight">
+              The Rizal family leased ~380 hectares from the hacienda, making
+              them one of the larger tenants (inquilinos).
+            </div>
+            <p>
+              Two power institutions dominated: (1) Dominican friars as
+              landowners, and (2) the Guardia Civil enforcing colonial order.
+            </p>
+          </div>
+
+          <div class="note-card">
+            <div class="note-label">Lesson 5 · Family</div>
+            <h3>Rizal's Ancestry</h3>
+            <p>
+              <strong>Paternal:</strong> Great-grandfather
+              <em>Domingo Lamco (Mercado)</em> was a Chinese merchant who
+              changed surnames in 1731. Juan Mercado married Cirilia Alejandro;
+              their son Francisco Mercado married Teodora Alonso.
+            </p>
+            <p>
+              <strong>Maternal:</strong> Manuel de Quintos (Chinese mestizo)
+              married Regina Ursua, introducing Japanese ancestry. Their
+              daughter Brigida married Lorenzo Alberto Alonso; their daughter
+              Teodora married Francisco Mercado.
+            </p>
+            <div class="note-highlight">
+              Rizal's ancestry was Chinese, Japanese, and Filipino — a
+              multicultural heritage that shaped his worldview.
+            </div>
+          </div>
+
+          <div class="note-card">
+            <div class="note-label">Lesson 5 · Parents</div>
+            <h3>Don Francisco & Doña Teodora</h3>
+            <p>
+              <strong>Don Francisco Mercado</strong> (b. May 11, 1818, Biñan):
+              Honest, frugal, industrious, dignified. Managed the family's
+              agricultural tenancy.
+            </p>
+            <p>
+              <strong>Doña Teodora Alonso</strong> (b. Nov. 9, 1827, Meisik,
+              Tondo): Studied at Colegio de Santa Rosa. Operated a general goods
+              store, flour mill, and ham press. Taught Rizal to read early and
+              instilled love for literature and poetry.
+            </p>
+            <div class="note-highlight">
+              From Francisco: industriousness & dignity. From Teodora:
+              discipline, love of literature, and Rizal's earliest intellectual
+              foundation.
+            </div>
+          </div>
+
+          <div class="note-card">
+            <div class="note-label">Lesson 5 · Birth & Siblings</div>
+            <h3>Birth of Young José</h3>
+            <p>
+              Born <strong>June 19, 1861</strong>. Nearly died at birth (very
+              large head). Baptized 3 days later at Calamba Catholic Church by
+              <strong>Fr. Rufino Collantes</strong>; godfather was
+              <strong>Fr. Pedro Casañas</strong>.
+            </p>
+            <p>
+              <strong>11 siblings:</strong> Saturnina, Paciano, Narcisa,
+              Olimpia, Lucia, Maria, <em>José</em>, Concepcion (died at 3),
+              Josefa, Trinidad, Soledad.
+            </p>
+            <p>
+              Paciano was his only brother; he later joined the Philippine
+              Revolution after José's execution.
+            </p>
+          </div>
+
+          <div class="note-card">
+            <div class="note-label">Lesson 5 · Childhood</div>
+            <h3>Childhood Days & Early Talents</h3>
+            <p>
+              His father built a small <strong>nipa cottage</strong> in the
+              garden for the frail José. By age 3: mastered alphabet. By age 5:
+              reading/writing proficiently and showing artistic talents
+              (sketching, molding clay).
+            </p>
+            <div class="note-highlight">
+              "The Story of the Moth and the Flame" — narrated by Doña Teodora —
+              taught Rizal about sacrifice and consequence.
+            </div>
+            <p>
+              At <strong>age 8</strong>, Rizal wrote
+              <em>"Sa Aking Mga Kabata"</em> — though authorship is disputed
+              (first published 1906 by Hermenegildo Cruz; scholars Ocampo and
+              Morrow consider it apocryphal). His black dog was named
+              <strong>Usman</strong>.
+            </p>
+          </div>
+
+          <div class="note-card">
+            <div class="note-label">Lesson 5 · Injustice</div>
+            <h3>First Taste of Injustice</h3>
+            <p>
+              <strong>Imprisonment of Doña Teodora (1871):</strong> Accused of
+              conspiring to poison her sister-in-law due to a family dispute and
+              Spanish lieutenant's vendetta. Forced to walk ~50 km to Santa Cruz
+              jail. Imprisoned 2.5 years (1871–1873) without fair trial;
+              acquitted by Manila Royal Audiencia. Deeply traumatized the
+              11-year-old Rizal.
+            </p>
+            <p>
+              <strong>GomBurZa Execution (Feb. 17, 1872):</strong> Fathers
+              Gomez, Burgos, and Zamora executed by <em>garrote vil</em> at
+              Bagumbayan. Rizal dedicated <em>El Filibusterismo</em> to their
+              memory.
+            </p>
+          </div>
+
+          <div class="note-card">
+            <div class="note-label">Lesson 6 · Biñan</div>
+            <h3>Move to Biñan (June 1869)</h3>
+            <p>
+              At age 9, Rizal left Calamba accompanied by brother
+              <strong>Paciano</strong> (~1.5 hours by carromata). Stayed at
+              their aunt's house upon arriving at midnight.
+            </p>
+            <p>
+              Teacher: <strong>Maestro Justiniano Aquino Cruz</strong> — expert
+              in Latin and Spanish but used corporal punishment. On his first
+              day, Maestro's son <strong>Pedro</strong> challenged Rizal to
+              arm-wrestling — Rizal won, earning immediate respect.
+            </p>
+            <div class="note-highlight">
+              Despite jealousy from older classmates, Rizal rose to the top of
+              his class, excelling in Latin, Spanish, and all subjects.
+            </div>
+            <p>
+              Also took <strong>painting lessons</strong> from Old Juanchó
+              (Cruz's father-in-law), eventually becoming his apprentice. Daily
+              routine: 4 AM wake-up → Mass → study → classes until 5 PM → prayer
+              → evening play.
+            </p>
+            <p>
+              Biñan schooling ended <strong>December 1870</strong>. Rizal
+              returned home independently aboard the steamship
+              <strong>Talim</strong> — his first solo travel.
+            </p>
+          </div>
+
+          <div class="note-card">
+            <div class="note-label">Lesson 6 · Tutors</div>
+            <h3>Tutors Before Formal Schooling</h3>
+            <ul>
+              <li>
+                <strong>Doña Teodora</strong> — alphabet, prayers, morals at age
+                3; encouraged poetry and translated European fables
+              </li>
+              <li>
+                <strong>Maestro Lucas Padua</strong> — science and advanced
+                arithmetic
+              </li>
+              <li>
+                <strong>Leon Monroy</strong> — Spanish and Latin for 5 months;
+                died 1868, prompting the move to Biñan
+              </li>
+              <li>
+                <strong>Maestro Justiniano Aquino Cruz</strong> (Biñan,
+                1869–1870) — Latin, Spanish, art; painter Juanchó for drawing
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- /notes-grid L5-6 -->
+
+        <!-- LESSON 7: ATENEO -->
+        <div class="lesson-header" style="margin-top: 48px">
+          Lesson 7 — Ateneo Municipal de Manila (1872–1877)
+        </div>
+        <div class="lesson-desc">
+          Rizal's enrollment, the Atenean system, academic excellence, and early
+          literary works.
+        </div>
+
+        <div class="notes-grid">
+          <div class="note-card">
+            <div class="note-label">Lesson 7 · Enrollment</div>
+            <h3>Entry into Ateneo Municipal</h3>
+            <p>
+              Rizal passed the entrance examination at
+              <strong>Colegio de San Juan de Letran</strong> on June 10, 1872.
+              He faced two initial obstacles: late registration (after the
+              regular enrollment period) and his frail, undersized stature.
+            </p>
+            <p>
+              He was admitted through the intercession of
+              <strong>Manuel Xerez Burgos</strong>, who persuaded Father Magin
+              Fernando (college registrar) to reconsider.
+            </p>
+            <div class="note-highlight">
+              Rizal enrolled using the surname "Rizal" instead of "Mercado" —
+              (1) to avoid association with Paciano's link to Fr. Burgos, and
+              (2) to prevent drawing attention from authorities who might
+              recognize the Mercado name. This decision would give him his
+              historic name.
+            </div>
+          </div>
+
+          <div class="note-card">
+            <div class="note-label">Lesson 7 · System</div>
+            <h3>The Atenean System of Education</h3>
+            <p>
+              The six-year <strong>Bachiller en Artes</strong> program covered
+              Christian doctrine, languages, history, geography, mathematics,
+              sciences, and classical disciplines.
+            </p>
+            <p>
+              The Ateneo's approach was characterized by: (1)
+              <strong>Strict discipline and religious instruction</strong>, (2)
+              <strong>A competitive academic environment</strong>, and (3)
+              <strong>The ratio studiorum method</strong> of instruction.
+            </p>
+            <div class="note-highlight">
+              Students were divided into competing "Roman" and "Carthaginian"
+              empires to foster excellence and teamwork — a system that prepared
+              Rizal for his future challenges.
+            </div>
+            <p>
+              The Jesuit education aimed to create lifelong Catholics,
+              emphasizing man as a creature of God. This religious foundation,
+              combined with academic rigor, shaped Rizal's character even as he
+              later developed his own critical perspective on colonial society.
+            </p>
+          </div>
+
+          <div class="note-card">
+            <div class="note-label">Lesson 7 · Academics</div>
+            <h3>Academic Performance at Ateneo</h3>
+            <p>
+              Rizal's performance from 1872 to 1877 was exceptional — consistent
+              "Excellent" grades across all subjects, culminating in graduation
+              with the highest academic honors:
+              <strong>sobresaliente</strong> (Bachiller en Artes degree).
+            </p>
+            <p>Three key factors drove his success:</p>
+            <ul>
+              <li>
+                <strong>Racial pride</strong> — motivated to prove Filipino
+                students could compete with Spanish classmates
+              </li>
+              <li>
+                <strong>Monastic discipline</strong> — competitive classroom
+                environment pushed him daily
+              </li>
+              <li>
+                <strong>Boarding school seclusion</strong> — allowed more time
+                dedicated to studies
+              </li>
+            </ul>
+            <div class="note-highlight">
+              Rizal rose from initially lagging behind his classmates to
+              becoming the class "emperor" within just one month — demonstrating
+              exceptional intellectual ability and determination.
+            </div>
+          </div>
+
+          <div class="note-card">
+            <div class="note-label">Lesson 7 · Extracurricular</div>
+            <h3>Beyond Academics at Ateneo</h3>
+            <p>
+              Rizal actively participated in extracurricular life at Ateneo:
+            </p>
+            <ul>
+              <li>
+                Member and officer in religious confraternities including the
+                <strong>Sodality of Our Lady</strong> and
+                <strong>Apostleship of Prayer</strong>
+              </li>
+              <li>
+                Joined elite academic societies:
+                <strong>Academy of Spanish Literature</strong> and
+                <strong>Natural Sciences</strong>
+              </li>
+              <li>
+                Honed poetry under
+                <strong>Father Francisco Paula de Sanchez's</strong> guidance
+              </li>
+              <li>
+                Took special Spanish lessons at the
+                <strong>Convent School of Santa Isabel</strong>
+              </li>
+              <li>
+                Developed talents in painting and sculpture under
+                <strong>Agustin Saez</strong> and
+                <strong>Romualdo de Jesus</strong>
+              </li>
+              <li>
+                Maintained physical fitness through gymnastics and fencing,
+                skills learned from <strong>Uncle Manuel</strong>
+              </li>
+            </ul>
+            <div class="note-highlight">
+              Rizal's time at Ateneo was a holistic education — combining
+              academic excellence with spiritual growth, artistic development,
+              and physical fitness.
+            </div>
+          </div>
+
+          <div class="note-card">
+            <div class="note-label">Lesson 7 · Literary Works</div>
+            <h3>Literary Works at Ateneo</h3>
+            <p>
+              <strong
+                >Mi Primera Inspiracion (My First Inspiration, 1874)</strong
+              >
+              — Poem dedicated to Doña Teodora on her birthday, written when
+              Rizal was 13 at Ateneo. Composed in quatrains with an ABAB rhyme
+              scheme. Uses natural imagery (flowers, birds, springs) to
+              symbolize maternal care. Note: some scholars attribute the
+              handwriting to nephew Antonio Lopez-Rizal (Camiwet, 2021), though
+              historical records affirm Ateneo composition.
+            </p>
+            <p>
+              Key literary techniques: (1) nature imagery, (2) sensory details,
+              (3) rhetorical questions, (4) personification, (5) symbolism.
+            </p>
+            <p>
+              <strong
+                >Un Recuerdo A Mi Pueblo (Memories of My Town, 1876)</strong
+              >
+              — Written when Rizal was 15, while at Ateneo. Expresses deep
+              emotional connection and nostalgia for Calamba. Translation
+              attributed to <strong>Nick Joaquin</strong>.
+            </p>
+            <p>
+              The poem reflects: natural beauty of Calamba, maternal love,
+              spiritual connection, innocence of childhood, and patriotic
+              sentiments.
+            </p>
+            <p>
+              <strong>Al Niño Jesus (To The Child Jesus)</strong> — Written at
+              age 14. Ode expressing devotion to Catholicism implanted by his
+              mother and strengthened by Ateneo schooling. Reflects early
+              awareness of leadership as service.
+            </p>
+            <p>
+              <strong>Through Education Our Motherland Receives Light</strong> —
+              Poem adhering to <em>octava real</em> structure (8 lines, ABABABCC
+              alternating rhymes). Reflects belief that education is essential
+              for personal development and national progress. Identifies key
+              benefits: (1) creating educated youth to steer the country toward
+              progress, (2) directing youth toward virtue and rectitude, (3)
+              producing enlightened individuals who elevate national prestige.
+            </p>
+            <p>
+              <strong
+                >The Intimate Alliance Between Religion and Good Education (La
+                Alianza Intima...)</strong
+              >
+              — Explores the relationship between religious teachings and formal
+              education in shaping moral character. Education compared to an ivy
+              that needs the elm (Religion) to grow; without Religion, education
+              is like a vessel without a helm.
+            </p>
+          </div>
+        </div>
+        <!-- /notes-grid L7 -->
+
+        <!-- LESSON 8: UST -->
+        <div class="lesson-header" style="margin-top: 48px">
+          Lesson 8 — University of Santo Tomas & Early University Works
+          (1877–1882)
+        </div>
+        <div class="lesson-desc">
+          Rizal's years at UST, academic performance, student activism, and
+          landmark literary works.
+        </div>
+
+        <div class="notes-grid">
+          <div class="note-card">
+            <div class="note-label">Lesson 8 · UST Enrollment</div>
+            <h3>Entry into UST</h3>
+            <p>
+              Rizal enrolled at UST in <strong>1877</strong>, initially studying
+              <strong>Philosophy and Letters</strong> (1877–1878). He then
+              shifted to <strong>Medicine</strong> (1878–1882) — influenced by
+              two key factors:
+            </p>
+            <ul>
+              <li>Father Ramon's advice to pursue medicine</li>
+              <li>Rizal's desire to cure his mother's failing eyesight</li>
+            </ul>
+            <div class="note-highlight">
+              This shift from Philosophy to Medicine would ultimately shape his
+              future career and ability to contribute to his family and society
+              — and lead to his specialization in ophthalmology abroad.
+            </div>
+          </div>
+
+          <div class="note-card">
+            <div class="note-label">Lesson 8 · UST Academics</div>
+            <h3>Academic Performance at UST</h3>
+            <p>
+              Rizal's grades at UST were notably different from his stellar
+              Ateneo record — more mediocre:
+            </p>
+            <ul>
+              <li>
+                1877–1878 (Philosophy & Letters): Excellent in all subjects
+              </li>
+              <li>1878–1879 (First Year Medicine): Fair to Excellent</li>
+              <li>1879–1880 (Second Year Medicine): Consistently Good</li>
+              <li>1880–1881 (Third Year Medicine): Fair to Excellent</li>
+              <li>
+                1881–1882 (Fourth Year Medicine): Very Good in all subjects
+              </li>
+            </ul>
+            <p><strong>Three factors explain the decline:</strong></p>
+            <ul>
+              <li>
+                <strong>Misalignment with vocation</strong> — Medicine was not
+                his true calling
+              </li>
+              <li>
+                <strong>Dissatisfaction with the education system</strong> —
+                contrast with Jesuit encouragement at Ateneo vs. obsolete
+                Dominican methods
+              </li>
+              <li>
+                <strong>Distractions of youth</strong> — fascinated with women
+                (Segundina Katigbak, Leonor Valenzuela, Leonor Rivera); social
+                activities, parties, and even gang fights
+              </li>
+            </ul>
+          </div>
+
+          <div class="note-card">
+            <div class="note-label">Lesson 8 · Student Activism</div>
+            <h3>Student Activism at UST</h3>
+            <p>
+              Rizal became a prominent figure in student activism, advocating
+              for the rights and dignity of Filipino students in the face of
+              racial discrimination.
+            </p>
+            <p>
+              <strong>Racial Discrimination:</strong> Filipino students faced
+              derogatory treatment from Spanish and mestizo students who called
+              them <em>indio</em> or <em>chongo</em>. Rizal and peers retaliated
+              by calling detractors <em>kastila</em> or <em>bangus</em>.
+              Physical altercations occurred on campus and in Manila streets.
+              Rizal — skilled in fencing and wrestling — was once wounded during
+              a skirmish between Filipino and Spanish students at Escolta,
+              Manila.
+            </p>
+            <p>
+              <strong>Formation of Compañerismo (1880):</strong> To foster
+              unity, Rizal founded a secret society called
+              <em>Compañerismo (Comradeship)</em>. Members called themselves
+              "Companions of Jehu," inspired by the Jewish patriot general Jehu.
+              Rizal served as leader; Galicano Apacible as secretary.
+            </p>
+            <p>
+              <strong>Criticism of UST's System:</strong> Criticized outdated,
+              repressive educational methods; lack of practical learning
+              (physics equipment kept locked in display cabinets); favoritism
+              for Spanish students; humiliating treatment by Dominican
+              professors.
+            </p>
+            <div class="note-highlight">
+              Rizal's UST experiences — racial discrimination, student activism,
+              and critique of the colonial education system — shaped his
+              nationalist ideas and laid the groundwork for his later writings
+              and advocacy for Philippine independence.
+            </div>
+          </div>
+
+          <div class="note-card">
+            <div class="note-label">Lesson 8 · Literary Works</div>
+            <h3>Important Literary Works as University Student</h3>
+            <p>
+              Four landmark literary works Rizal wrote as a university student:
+            </p>
+            <p>
+              <strong
+                >1. A La Juventud Filipina (To the Philippine Youth,
+                1879)</strong
+              >
+              — Written at age 18; won the grand prize in the 1879 literary
+              contest of the Liceo Artistico Literario de Manila, earning a
+              silver quill. First great Spanish poem written by a Filipino
+              recognized by Spanish authorities. First expression of Filipino
+              nationalism, referring to the Philippines as "Mi Patria" (My
+              Motherland). Spanish jury interpreted "Patria" as Spain; Rizal
+              intended it to mean the Philippines. Challenges Filipino youth to:
+              (1) cultivate talents in the arts, (2) develop knowledge in the
+              sciences, (3) look forward and break their chain of bondage.
+              Addresses Filipino youth as "La Bella Esperanza de la Patria Mia"
+              (The Fair Hope of the Motherland).
+            </p>
+            <p>
+              <strong
+                >2. El Consejo de los Dioses (The Council of the Gods,
+                1880)</strong
+              >
+              — One-act allegorical play written at age 19. Depicts Olympian
+              gods selecting the most deserving literary figure for immortality
+              among Homer, Virgil, and Cervantes. Each deity champions a
+              preferred writer; ultimately, each writer's unique contributions
+              are recognized equally. Won first prize in Liceo Artistico
+              Literario's contest commemorating Cervantes' death in 1880 — but
+              racial bias awarded the grand prize to a Spaniard instead of
+              Rizal.
+            </p>
+            <p>
+              <strong
+                >3. A Filipinas (To the Philippines, February 1880)</strong
+              >
+              — Sonnet written at age 19 for the Society of Sculpture's album.
+              Depicts the Philippines as a beautiful goddess sleeping on the
+              shores of the Indian Ocean. Two main purposes: (1) praise the
+              Philippines' natural beauty, (2) encourage Filipino artists to
+              "exalt the Philippines." Translated by Nick Joaquin.
+            </p>
+            <p>
+              <strong>4. Junto Al Pasig (Beside the Pasig River)</strong> — Play
+              staged for the Ateneo's feast day. Satan attempts to tempt a boy
+              with worldly pleasures; eventually defeated, with victory
+              symbolizing the triumph of faith and education over temptation.
+            </p>
+            <div class="note-highlight">
+              "A La Juventud Filipina" is historically significant as the first
+              notable Spanish poem by a Filipino to be recognized by Spanish
+              authorities, and marked Rizal's first explicit expression of
+              nationalism.
+            </div>
+          </div>
+        </div>
+        <!-- /notes-grid L8 -->
+      </div>
+      <!-- /notes section -->
+
+      <!-- ══════════════════════════════════════════
+       QUIZ SECTION
+  ══════════════════════════════════════════ -->
+      <div id="quiz" class="section">
+        <div class="section-title">100-Item Multiple Choice Quiz</div>
+        <div class="section-desc">
+          Lessons 5–8 covering Rizal's formative years in Calamba, Biñan, Ateneo
+          Municipal, and UST. Click an option to answer each question.
+        </div>
+
+        <div class="quiz-filter">
+          <button class="filter-btn active" onclick="filterQuiz('all', this)">
+            All 100 Questions
+          </button>
+          <button class="filter-btn" onclick="filterQuiz('L5L6', this)">
+            Lessons 5 & 6 (50Q)
+          </button>
+          <button class="filter-btn" onclick="filterQuiz('L7', this)">
+            Lesson 7 — Ateneo (25Q)
+          </button>
+          <button class="filter-btn" onclick="filterQuiz('L8', this)">
+            Lesson 8 — UST (25Q)
+          </button>
+        </div>
+
+        <div class="quiz-header">
+          <div class="quiz-progress-text" id="progressText">
+            Answered: 0 of 100
+          </div>
+          <div class="quiz-score-display" id="scoreText">Score: 0 / 0</div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+
+        <div id="questionsContainer"></div>
+
+        <div class="results-panel" id="resultsPanel">
+          <div class="results-score" id="finalScore">0/100</div>
+          <div class="results-label">Final Score</div>
+          <div class="results-grade" id="gradeText"></div>
+          <div
+            style="
+              margin-top: 8px;
+              color: var(--muted);
+              font-size: 0.95rem;
+              margin-bottom: 32px;
+            "
+            id="gradeDesc"
+          ></div>
+          <button class="btn-primary" onclick="resetQuiz()">Retake Quiz</button>
+          <button
+            class="btn-secondary"
+            onclick="showSection('notes', document.querySelector('.nav-btn'))"
+          >
+            Review Notes
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- /main -->
+
+    <script>
+      // ── ALL QUESTIONS ──────────────────────────────────────────────
+      const allQuestions = [
+        // ── LESSONS 5 & 6 (50 questions) ──
+        {
+          lesson: "L5L6",
+          q: "What was the unique geographical advantage of Calamba that contributed to its agricultural prosperity?",
+          opts: [
+            "Located near Manila Bay and Mt. Arayat",
+            "Located between Laguna de Bay and Mt. Makiling",
+            "Located in the Cagayan Valley near Mt. Pulag",
+            "Located between Taal Lake and Mt. Banahaw",
+          ],
+          ans: 1,
+          exp: "Calamba's location between Laguna de Bay and Mt. Makiling created a naturally sheltered valley with fertile soil and favorable climate.",
+        },
+        {
+          lesson: "L5L6",
+          q: "Who owned most of Calamba's land through the Hacienda de San Juan Bautista?",
+          opts: [
+            "The Augustinian friars",
+            "The Franciscan friars",
+            "The Dominican friars",
+            "The Jesuit order",
+          ],
+          ans: 2,
+          exp: "The Dominican friars owned most of Calamba's land through the Hacienda de San Juan Bautista.",
+        },
+        {
+          lesson: "L5L6",
+          q: "Approximately how many hectares did the Rizal family lease from the hacienda?",
+          opts: [
+            "180 hectares",
+            "280 hectares",
+            "380 hectares",
+            "480 hectares",
+          ],
+          ans: 2,
+          exp: "The Rizal family leased approximately 380 hectares, making them one of the larger tenants (inquilinos) in Calamba.",
+        },
+        {
+          lesson: "L5L6",
+          q: "What were the two main power institutions that dominated life in Calamba during Rizal's time?",
+          opts: [
+            "The principalia class and the mestizos",
+            "The Dominican friars and the Guardia Civil",
+            "The Augustinian friars and the alcalde mayor",
+            "The gobernadorcillo and the church",
+          ],
+          ans: 1,
+          exp: "Two main institutions dominated: (1) The Dominican friars as landowners, and (2) The Guardia Civil, who enforced colonial order.",
+        },
+        {
+          lesson: "L5L6",
+          q: "By 1895, the annual income of the Hacienda de San Juan Bautista from sugar had exceeded:",
+          opts: [
+            "20,000 pesos",
+            "30,000 pesos",
+            "40,000 pesos",
+            "50,000 pesos",
+          ],
+          ans: 2,
+          exp: "By 1895, its income from sugar had exceeded 40,000 pesos annually.",
+        },
+        {
+          lesson: "L5L6",
+          q: "José Rizal was born on what date?",
+          opts: [
+            "June 19, 1860",
+            "June 19, 1861",
+            "June 22, 1861",
+            "July 19, 1861",
+          ],
+          ans: 1,
+          exp: "José Rizal was born on June 19, 1861.",
+        },
+        {
+          lesson: "L5L6",
+          q: "Who baptized Rizal three days after his birth?",
+          opts: [
+            "Father Pedro Casañas",
+            "Father Rufino Collantes",
+            "Father José Burgos",
+            "Father Jacinto Zamora",
+          ],
+          ans: 1,
+          exp: "Three days after his birth, Rizal was baptized by Father Rufino Collantes at the Calamba Catholic Church.",
+        },
+        {
+          lesson: "L5L6",
+          q: "Who was Rizal's godfather at his baptism?",
+          opts: [
+            "Father Rufino Collantes",
+            "Father Mariano Gomez",
+            "Father Pedro Casañas",
+            "Father José Burgos",
+          ],
+          ans: 2,
+          exp: "Father Pedro Casañas was Rizal's godfather at his baptism.",
+        },
+        {
+          lesson: "L5L6",
+          q: "What was the birth name of Rizal's paternal great-grandfather who originally came from China?",
+          opts: [
+            "Juan Mercado",
+            "Francisco Mercado",
+            "Domingo Lamco",
+            "Lorenzo Alberto Alonso",
+          ],
+          ans: 2,
+          exp: "Rizal's great-grandfather was Domingo Lamco (Mercado), a Chinese merchant who changed his surname in 1731.",
+        },
+        {
+          lesson: "L5L6",
+          q: "In what year did Domingo Lamco change his surname from Lamco to Mercado?",
+          opts: ["1721", "1731", "1741", "1751"],
+          ans: 1,
+          exp: "Domingo Lamco changed his surname to Mercado in 1731 due to social pressures on Chinese residents during the colonial era.",
+        },
+        {
+          lesson: "L5L6",
+          q: "Who introduced Japanese ancestry into Rizal's maternal lineage?",
+          opts: [
+            "Brigida de Quintos through her marriage",
+            "Regina Ursua through her marriage to Manuel de Quintos",
+            "Lorenzo Alberto Alonso through his marriage",
+            "Teodora Alonso through her marriage",
+          ],
+          ans: 1,
+          exp: "Manuel de Quintos's marriage to Regina Ursua introduced Japanese ancestry into the family line.",
+        },
+        {
+          lesson: "L5L6",
+          q: "What institution did Doña Teodora Alonso attend for her education?",
+          opts: [
+            "Colegio de San Juan de Letran",
+            "Universidad de Santo Tomas",
+            "Colegio de Santa Rosa in Manila",
+            "Ateneo Municipal de Manila",
+          ],
+          ans: 2,
+          exp: "Teodora Alonso studied at Colegio de Santa Rosa in Manila, one of the few institutions for women at the time.",
+        },
+        {
+          lesson: "L5L6",
+          q: "What was Don Francisco Mercado's date of birth?",
+          opts: [
+            "May 11, 1818, in Biñan, Laguna",
+            "June 19, 1820, in Calamba, Laguna",
+            "November 9, 1827, in Tondo, Manila",
+            "May 11, 1815, in Calamba, Laguna",
+          ],
+          ans: 0,
+          exp: "Don Francisco Mercado was born on May 11, 1818, in Biñan, Laguna.",
+        },
+        {
+          lesson: "L5L6",
+          q: "What types of businesses did Doña Teodora Alonso operate?",
+          opts: [
+            "A pharmacy and a school",
+            "A general goods store, small flour mill, and homemade ham press",
+            "A printing press and a bookshop",
+            "A sugar mill and a rice farm",
+          ],
+          ans: 1,
+          exp: "She operated a general goods store, a small flour mill, and a homemade ham press.",
+        },
+        {
+          lesson: "L5L6",
+          q: "The Rizal family belonged to what social class in Spanish Philippines?",
+          opts: [
+            "The ilustrado class",
+            "The indio class",
+            "The principalia class",
+            "The mestizo class",
+          ],
+          ans: 2,
+          exp: "The Rizal family belonged to the principalia, an educated upper class in Spanish Philippines.",
+        },
+        {
+          lesson: "L5L6",
+          q: "How many siblings did José Rizal have?",
+          opts: ["8", "9", "10", "11"],
+          ans: 2,
+          exp: "José Rizal had ten siblings — he was the seventh child among eleven.",
+        },
+        {
+          lesson: "L5L6",
+          q: "Which of Rizal's siblings died at the age of three?",
+          opts: [
+            "Josefa Rizal",
+            "Trinidad Rizal",
+            "Soledad Rizal",
+            "Concepcion Rizal",
+          ],
+          ans: 3,
+          exp: "Concepcion Rizal (1862–1865), nicknamed Concha, died at the age of three.",
+        },
+        {
+          lesson: "L5L6",
+          q: "What did Rizal's father build for him in their garden due to his frail health?",
+          opts: [
+            "A small stone playhouse",
+            "A small nipa cottage",
+            "A garden gazebo",
+            "A small bamboo house",
+          ],
+          ans: 1,
+          exp: "His father built him a small nipa cottage in their garden where young José could play safely.",
+        },
+        {
+          lesson: "L5L6",
+          q: "At what age did Rizal master the alphabet?",
+          opts: ["Age 2", "Age 3", "Age 4", "Age 5"],
+          ans: 1,
+          exp: "He mastered the alphabet at three and could read and write proficiently by age five.",
+        },
+        {
+          lesson: "L5L6",
+          q: "What was the title of the famous fable narrated to Rizal by his mother that left a deep impression on him?",
+          opts: [
+            "The Eagle and the Sparrow",
+            "The Ant and the Grasshopper",
+            "The Moth and the Flame",
+            "The Tortoise and the Hare",
+          ],
+          ans: 2,
+          exp: "The fable 'The Moth and the Flame,' narrated by his mother, taught Rizal that one must sacrifice and suffer consequences to attain a goal.",
+        },
+        {
+          lesson: "L5L6",
+          q: "What was the name of Rizal's black dog?",
+          opts: ["Bantay", "Usman", "Kiko", "Sultan"],
+          ans: 1,
+          exp: "Rizal enjoyed outdoor activities with his black dog, Usman.",
+        },
+        {
+          lesson: "L5L6",
+          q: "At what age did Rizal write 'Sa Aking Mga Kabata' (To My Fellow Children)?",
+          opts: ["Age 5", "Age 6", "Age 7", "Age 8"],
+          ans: 3,
+          exp: "His most significant early achievement was writing 'Sa Aking Mga Kabata' at age eight — though authorship is disputed.",
+        },
+        {
+          lesson: "L5L6",
+          q: "When was 'Sa Aking Mga Kabata' first published, and who published it?",
+          opts: [
+            "1895, by Paciano Rizal",
+            "1896, published in Hong Kong",
+            "1906, by Hermenegildo Cruz",
+            "1910, by the Philippine Commission",
+          ],
+          ans: 2,
+          exp: "The poem was first published in 1906 by Hermenegildo Cruz, a decade after Rizal's death.",
+        },
+        {
+          lesson: "L5L6",
+          q: "Why is the authorship of 'Sa Aking Mga Kabata' disputed by scholars?",
+          opts: [
+            "Rizal himself denied writing it before he died",
+            "There is no manuscript in Rizal's handwriting and he never mentioned the poem in his writings",
+            "It was proven to have been written by Paciano Rizal",
+            "The poem was found in Spain, not the Philippines",
+          ],
+          ans: 1,
+          exp: "There is no manuscript in Rizal's handwriting, and he never mentioned the poem in his writings. Scholars like Ambeth Ocampo and Paul Morrow suggest it may have been written by Cruz or Gabriel Beato Francisco.",
+        },
+        {
+          lesson: "L5L6",
+          q: "What happened to Doña Teodora Alonso in 1871?",
+          opts: [
+            "She was accused of illegal trading and exiled to Mindanao",
+            "She was accused of conspiring to poison her sister-in-law and imprisoned",
+            "She was forced to give up the family's leased land",
+            "She was arrested for harboring revolutionary materials",
+          ],
+          ans: 1,
+          exp: "Doña Teodora was accused of conspiring to poison her sister-in-law in 1871, stemming from a family dispute and a Spanish lieutenant's personal vendetta.",
+        },
+        {
+          lesson: "L5L6",
+          q: "How far did Doña Teodora walk to the provincial jail in Santa Cruz, Laguna?",
+          opts: [
+            "About 20 kilometers",
+            "About 30 kilometers",
+            "About 40 kilometers",
+            "About 50 kilometers",
+          ],
+          ans: 3,
+          exp: "She was forced to walk approximately 50 kilometers from Calamba to the provincial jail in Santa Cruz, Laguna.",
+        },
+        {
+          lesson: "L5L6",
+          q: "How long was Doña Teodora imprisoned without a fair trial?",
+          opts: [
+            "1 year (1871–1872)",
+            "1.5 years (1871–1872)",
+            "2.5 years (1871–1873)",
+            "3 years (1871–1874)",
+          ],
+          ans: 2,
+          exp: "She was imprisoned for 2.5 years (1871–1873) without a fair trial until her acquittal by the Manila Royal Audiencia.",
+        },
+        {
+          lesson: "L5L6",
+          q: "How old was Rizal when his mother was unjustly imprisoned?",
+          opts: ["8 years old", "9 years old", "10 years old", "11 years old"],
+          ans: 3,
+          exp: "This incident deeply traumatized the 11-year-old Rizal, fostering his distrust of colonial authorities.",
+        },
+        {
+          lesson: "L5L6",
+          q: "The GomBurZa priests were executed on what date and where?",
+          opts: [
+            "January 20, 1872, at Fort Santiago",
+            "February 17, 1872, at Bagumbayan (now Rizal Park)",
+            "March 5, 1873, at Intramuros",
+            "December 30, 1872, at Luneta",
+          ],
+          ans: 1,
+          exp: "Fathers Mariano Gomez, Jose Burgos, and Jacinto Zamora were executed by garrote vil on February 17, 1872, at Bagumbayan.",
+        },
+        {
+          lesson: "L5L6",
+          q: "How were the GomBurZa priests executed?",
+          opts: [
+            "By firing squad",
+            "By hanging",
+            "By garrote vil (strangulation)",
+            "By beheading",
+          ],
+          ans: 2,
+          exp: "Fathers Mariano Gomez, Jose Burgos, and Jacinto Zamora were executed by garrote vil (strangulation).",
+        },
+        {
+          lesson: "L5L6",
+          q: "To whom did Rizal dedicate his second novel (El Filibusterismo)?",
+          opts: [
+            "To his mother Doña Teodora",
+            "To the GomBurZa priests",
+            "To his brother Paciano",
+            "To Blumentritt",
+          ],
+          ans: 1,
+          exp: "Rizal dedicated his second novel to the priests, writing about the memory of Fathers Gomez, Burgos, and Zamora.",
+        },
+        {
+          lesson: "L5L6",
+          q: "When did Rizal leave Calamba to study in Biñan?",
+          opts: ["June 1868", "June 1869", "September 1869", "January 1870"],
+          ans: 1,
+          exp: "In June 1869, at the age of nine, Rizal left his hometown of Calamba to study in Biñan.",
+        },
+        {
+          lesson: "L5L6",
+          q: "Who accompanied Rizal on his journey from Calamba to Biñan?",
+          opts: [
+            "His father Don Francisco",
+            "His mother Doña Teodora",
+            "His older brother Paciano",
+            "His cousin Leandro",
+          ],
+          ans: 2,
+          exp: "He was accompanied by his older brother Paciano on the trip, which took about one and a half hours by carromata.",
+        },
+        {
+          lesson: "L5L6",
+          q: "Why did the Rizal family decide to send José to study in Biñan?",
+          opts: [
+            "Calamba had no schools for boys his age",
+            "The death of his tutor Leon Monroy prompted his parents to send him to Biñan",
+            "The Dominican friars recommended it",
+            "His brother Paciano was already studying there",
+          ],
+          ans: 1,
+          exp: "This move was prompted by the death of Rizal's former tutor, Leon Monroy, and his parents' decision to continue his studies in Latin and Spanish.",
+        },
+        {
+          lesson: "L5L6",
+          q: "Who was Rizal's teacher at the village school in Biñan?",
+          opts: [
+            "Maestro Lucas Padua",
+            "Maestro Leon Monroy",
+            "Maestro Justiniano Aquino Cruz",
+            "Maestro Juanchó",
+          ],
+          ans: 2,
+          exp: "On his first day at school, Rizal was introduced to Maestro Justiniano Cruz, who had previously taught his older brother Paciano.",
+        },
+        {
+          lesson: "L5L6",
+          q: "What challenge did the maestro's son Pedro issue to Rizal on his first day of school?",
+          opts: [
+            "A spelling competition in Latin",
+            "A debate in Spanish",
+            "An arm-wrestling match",
+            "A footrace around the school grounds",
+          ],
+          ans: 2,
+          exp: "Pedro, the maestro's son, teased Rizal about his supposed weakness and challenged him to an arm-wrestling match — which Rizal won.",
+        },
+        {
+          lesson: "L5L6",
+          q: "What was Rizal's academic standing at the village school in Biñan?",
+          opts: [
+            "He struggled and was at the bottom of his class",
+            "He was an average student in the middle of his class",
+            "He rose quickly to the top of his class",
+            "He was expelled for fighting with classmates",
+          ],
+          ans: 2,
+          exp: "Jose Rizal quickly rose to the top of his class, excelling in Latin, Spanish, and all other subjects.",
+        },
+        {
+          lesson: "L5L6",
+          q: "What form of discipline was common in 19th-century Philippine schools, which Rizal found particularly abhorrent?",
+          opts: [
+            "Suspension and expulsion",
+            "Writing lines on a blackboard",
+            "Corporal punishment",
+            "Public shaming and humiliation",
+          ],
+          ans: 2,
+          exp: "Corporal punishment was a common practice in 19th-century Philippine schools. Rizal found this method particularly abhorrent, calling it 'barbarous.'",
+        },
+        {
+          lesson: "L5L6",
+          q: "In Noli Me Tangere, how did Rizal's character Ibarra envision schools?",
+          opts: [
+            "As 'temples of knowledge' overseen by the Church",
+            "As 'playgrounds of the mind' rather than 'torture chambers'",
+            "As 'laboratories of progress' modeled after Europe",
+            "As 'gardens of wisdom' tended by loving teachers",
+          ],
+          ans: 1,
+          exp: "Rizal expressed his educational philosophy through Ibarra in Noli Me Tangere, who envisioned schools as 'playgrounds of the mind' rather than 'torture chambers.'",
+        },
+        {
+          lesson: "L5L6",
+          q: "What was Rizal's daily wake-up time during his student days in Biñan?",
+          opts: ["3:00 AM", "4:00 AM", "5:00 AM", "6:00 AM"],
+          ans: 1,
+          exp: "Rizal's daily schedule in Biñan began at 4:00 AM to attend mass.",
+        },
+        {
+          lesson: "L5L6",
+          q: "Who taught Rizal painting and drawing lessons during his time in Biñan?",
+          opts: [
+            "Maestro Justiniano Cruz",
+            "Maestro Lucas Padua",
+            "Old Juanchó (Maestro Cruz's father-in-law)",
+            "Maestro Leon Monroy",
+          ],
+          ans: 2,
+          exp: "Rizal pursued his artistic interests by taking painting lessons from Old Juanchó, Maestro Cruz's father-in-law.",
+        },
+        {
+          lesson: "L5L6",
+          q: "When did Rizal's time at the village school in Biñan end?",
+          opts: [
+            "June 1870",
+            "September 1870",
+            "October 1870",
+            "December 1870",
+          ],
+          ans: 3,
+          exp: "Jose Rizal's time at the village school in Biñan came to an end in December 1870.",
+        },
+        {
+          lesson: "L5L6",
+          q: "How did Rizal return home to Calamba at the end of his Biñan schooling?",
+          opts: [
+            "By carromata with his brother Paciano",
+            "Riding a horse provided by his father",
+            "Independently aboard the steamship Talim",
+            "With his aunt and her family",
+          ],
+          ans: 2,
+          exp: "He traveled independently for the first time, boarding the steamship Talim by himself.",
+        },
+        {
+          lesson: "L5L6",
+          q: "Through whose intercession was Rizal enrolled at Ateneo Municipal de Manila despite initial rejection?",
+          opts: [
+            "Father Rufino Collantes",
+            "Father Pedro Casañas",
+            "Manuel Xerez Burgos",
+            "Paciano Rizal",
+          ],
+          ans: 2,
+          exp: "Despite initial rejection due to his age and health, Rizal enrolled at Ateneo Municipal through the intercession of Manuel Xerez Burgos.",
+        },
+        {
+          lesson: "L5L6",
+          q: "Why did Rizal adopt the surname 'Rizal' upon enrolling at Ateneo?",
+          opts: [
+            "His father required it for family's social advancement",
+            "To avoid association with brother Paciano, who was linked to the controversial priest José Burgos",
+            "It was a family tradition for eldest boys",
+            "The school required students to use Spanish surnames",
+          ],
+          ans: 1,
+          exp: "He adopted the surname 'Rizal' to avoid association with his brother Paciano, who was linked to the controversial priest José Burgos.",
+        },
+        {
+          lesson: "L5L6",
+          q: "With what distinction did Rizal graduate from Ateneo Municipal in 1877?",
+          opts: [
+            "Cum laude",
+            "Magna cum laude",
+            "Sobresaliente (highest honors)",
+            "With a gold medal for literature",
+          ],
+          ans: 2,
+          exp: "He graduated sobresaliente (highest honors) in 1877.",
+        },
+        {
+          lesson: "L5L6",
+          q: "What subjects did Rizal study under his private tutor Maestro Lucas Padua?",
+          opts: [
+            "Latin and Spanish grammar",
+            "Poetry and literature",
+            "Science and advanced arithmetic",
+            "Philosophy and rhetoric",
+          ],
+          ans: 2,
+          exp: "Maestro Lucas Padua taught science and advanced arithmetic.",
+        },
+        {
+          lesson: "L5L6",
+          q: "Which character in Noli Me Tangere symbolizes maternal sacrifice, reflecting the imprisonment of Doña Teodora?",
+          opts: ["María Clara", "Padre Damaso", "Sisa", "Elías"],
+          ans: 2,
+          exp: "The imprisonment of his mother is reflected in the character of Sisa (Noli Me Tangere), who symbolizes maternal sacrifice.",
+        },
+        {
+          lesson: "L5L6",
+          q: "What race/ethnicity combination defined Rizal's multicultural ancestry?",
+          opts: [
+            "Chinese, Spanish, and Filipino",
+            "Chinese, Japanese, and Filipino",
+            "Malay, Chinese, and Spanish",
+            "Indian, Chinese, and Filipino",
+          ],
+          ans: 1,
+          exp: "Rizal's multicultural ancestry combined Chinese, Japanese, and Filipino heritage.",
+        },
+        {
+          lesson: "L5L6",
+          q: "What is the main theme emphasized in 'Sa Aking Mga Kabata' that is consistent with Rizal's later works?",
+          opts: [
+            "The importance of Spanish colonial education",
+            "Obedience to the Catholic Church and Spanish authorities",
+            "Love for one's native language equated with patriotism and freedom",
+            "The superiority of European culture over Asian traditions",
+          ],
+          ans: 2,
+          exp: "The poem emphasizes love for one's native language and equates it with patriotism and freedom — consistent with Rizal's later works.",
+        },
+
+        // ── LESSON 7: ATENEO (25 questions) ──
+        {
+          lesson: "L7",
+          q: "On what date did Rizal pass the entrance examination to Ateneo Municipal at Colegio de San Juan de Letran?",
+          opts: [
+            "June 5, 1872",
+            "June 10, 1872",
+            "June 15, 1872",
+            "June 19, 1872",
+          ],
+          ans: 1,
+          exp: "Rizal passed the entrance examination at Colegio de San Juan de Letran on June 10, 1872.",
+        },
+        {
+          lesson: "L7",
+          q: "Who was the college registrar at Ateneo that Manuel Xerez Burgos persuaded to admit Rizal?",
+          opts: [
+            "Father Francisco Paula de Sanchez",
+            "Father Magin Fernando",
+            "Father Rufino Collantes",
+            "Father Pedro Casañas",
+          ],
+          ans: 1,
+          exp: "Manuel Burgos persuaded Father Magin Fernando, the college registrar, to reconsider Rizal's application.",
+        },
+        {
+          lesson: "L7",
+          q: "What were the two reasons Rizal used the surname 'Rizal' instead of 'Mercado' at Ateneo?",
+          opts: [
+            "To honor his grandfather and to follow school rules",
+            "To avoid association with Paciano's link to Fr. Burgos and to prevent authorities from recognizing the Mercado name",
+            "His father chose the name for religious reasons and it was the family tradition",
+            "To honor GomBurZa and to differentiate himself from Spanish students",
+          ],
+          ans: 1,
+          exp: "Rizal enrolled as 'Rizal' to (1) avoid association with Paciano's link to Fr. Burgos, and (2) prevent drawing attention from authorities who might recognize the Mercado name.",
+        },
+        {
+          lesson: "L7",
+          q: "What academic degree did Ateneo's six-year program lead to?",
+          opts: [
+            "Doctor en Filosofia",
+            "Bachiller en Artes",
+            "Licenciado en Letras",
+            "Maestro en Ciencias",
+          ],
+          ans: 1,
+          exp: "The six-year Bachiller en Artes program at Ateneo Municipal was the degree Rizal pursued and earned with the highest honors.",
+        },
+        {
+          lesson: "L7",
+          q: "What was the unique competitive system used at Ateneo to motivate students?",
+          opts: [
+            "Students competed for weekly gold medals",
+            "Students were divided into 'Roman' and 'Carthaginian' empires",
+            "Students competed for the title of 'class emperor' every quarter",
+            "Students were ranked by a daily oral examination",
+          ],
+          ans: 1,
+          exp: "Students were divided into competing 'Roman' and 'Carthaginian' empires, fostering a spirit of academic excellence and teamwork.",
+        },
+        {
+          lesson: "L7",
+          q: "What was the method of instruction used at Ateneo?",
+          opts: [
+            "The Socratic method",
+            "The Lancasterian system",
+            "The ratio studiorum method",
+            "The classical tutorial method",
+          ],
+          ans: 2,
+          exp: "The Ateneo's approach to education was characterized by strict discipline, religious instruction, and the ratio studiorum method of instruction.",
+        },
+        {
+          lesson: "L7",
+          q: "How quickly did Rizal rise to become the 'emperor' of his class at Ateneo?",
+          opts: [
+            "Within one week",
+            "Within one month",
+            "Within one semester",
+            "By the end of his first year",
+          ],
+          ans: 1,
+          exp: "Rizal rose from initially lagging behind his classmates to becoming the 'emperor' of his class within just one month.",
+        },
+        {
+          lesson: "L7",
+          q: "What was the primary philosophical goal of Jesuit education at Ateneo?",
+          opts: [
+            "To train future colonial administrators",
+            "To create lifelong Catholics emphasizing man as a creature of God",
+            "To produce scientists and doctors for the colony",
+            "To train priests and members of religious orders",
+          ],
+          ans: 1,
+          exp: "The Jesuit education at Ateneo aimed to create lifelong Catholics, emphasizing the philosophy of man as a creature of God.",
+        },
+        {
+          lesson: "L7",
+          q: "Under whose guidance did Rizal hone his poetry writing skills at Ateneo?",
+          opts: [
+            "Father Magin Fernando",
+            "Father Pedro Casañas",
+            "Father Francisco Paula de Sanchez",
+            "Father Rufino Collantes",
+          ],
+          ans: 2,
+          exp: "Under Father Francisco Paula de Sanchez's guidance, Rizal honed his poetry writing skills at Ateneo.",
+        },
+        {
+          lesson: "L7",
+          q: "Who were the two painting/sculpture teachers Rizal studied under at Ateneo?",
+          opts: [
+            "Old Juanchó and Maestro Cruz",
+            "Nick Joaquin and Hermenegildo Cruz",
+            "Agustin Saez and Romualdo de Jesus",
+            "Lucas Padua and Justiniano Cruz",
+          ],
+          ans: 2,
+          exp: "Rizal developed his talents in painting and sculpture, studying under Agustin Saez and Romualdo de Jesus respectively.",
+        },
+        {
+          lesson: "L7",
+          q: "Which skills did Rizal learn from his Uncle Manuel during his Ateneo years?",
+          opts: [
+            "Swimming and horseback riding",
+            "Painting and sculpture",
+            "Gymnastics and fencing",
+            "Latin and Spanish composition",
+          ],
+          ans: 2,
+          exp: "Rizal maintained his physical fitness through gymnastics and fencing, skills he learned from his Uncle Manuel.",
+        },
+        {
+          lesson: "L7",
+          q: "What is the significance of 'Mi Primera Inspiracion' in Rizal's literary development?",
+          opts: [
+            "It was his first published poem in Spanish newspapers",
+            "It demonstrated his early talent for poetry and deep affection for his mother",
+            "It won the first prize at the Liceo Artistico Literario de Manila",
+            "It was the first poem where Rizal criticized Spanish colonial rule",
+          ],
+          ans: 1,
+          exp: "'Mi Primera Inspiracion' showcases Rizal's early talent for poetry and his deep affection for his mother, written at age 13 at Ateneo.",
+        },
+        {
+          lesson: "L7",
+          q: "When was 'Mi Primera Inspiracion' composed and at what age?",
+          opts: [
+            "1872, at age 11",
+            "1874, at age 13",
+            "1876, at age 15",
+            "1877, at age 16",
+          ],
+          ans: 1,
+          exp: "Historical records from Ateneo Municipal affirm Rizal composed 'Mi Primera Inspiracion' in 1874 at age 13 to honor his mother Teodora Alonso's birthday.",
+        },
+        {
+          lesson: "L7",
+          q: "What rhyme scheme does 'Mi Primera Inspiracion' follow?",
+          opts: [
+            "ABBA rhyme scheme (quatrains)",
+            "ABAB rhyme scheme (quatrains)",
+            "ABABABCC (octava real)",
+            "ABCABC (sestina)",
+          ],
+          ans: 1,
+          exp: "'Mi Primera Inspiracion' is composed in quatrains with an ABAB rhyme scheme, demonstrating Rizal's mastery of Spanish poetic forms in his youth.",
+        },
+        {
+          lesson: "L7",
+          q: "What handwriting discrepancy has been noted about 'Mi Primera Inspiracion' by scholars?",
+          opts: [
+            "The handwriting matches Paciano Rizal, not José",
+            "The handwriting in surviving manuscripts resembles that of his nephew Antonio Lopez-Rizal",
+            "The poem exists in two different handwriting styles suggesting co-authorship",
+            "The original manuscript has been lost and only copies survive",
+          ],
+          ans: 1,
+          exp: "Some scholars note that the handwriting in surviving manuscripts resembles that of his nephew, Antonio Lopez-Rizal (Camiwet, 2021).",
+        },
+        {
+          lesson: "L7",
+          q: "'Un Recuerdo A Mi Pueblo' was written in what year and at what age?",
+          opts: [
+            "1874, at age 13",
+            "1875, at age 14",
+            "1876, at age 15",
+            "1877, at age 16",
+          ],
+          ans: 2,
+          exp: "Rizal wrote 'Un Recuerdo A Mi Pueblo' (A Tribute to My Town) in 1876 when he was 15 years old and studying at Ateneo Municipal.",
+        },
+        {
+          lesson: "L7",
+          q: "Who translated 'Un Recuerdo A Mi Pueblo' into English as 'Memories of My Town'?",
+          opts: [
+            "Frank Laubach",
+            "Hermenegildo Cruz",
+            "Nick Joaquin",
+            "Ambeth Ocampo",
+          ],
+          ans: 2,
+          exp: "The English translation of 'Un Recuerdo A Mi Pueblo' as 'Memories of My Town' is attributed to Nick Joaquin, a renowned Filipino writer and translator.",
+        },
+        {
+          lesson: "L7",
+          q: "What natural features of Calamba does Rizal vividly describe in 'Un Recuerdo A Mi Pueblo'?",
+          opts: [
+            "The rice fields and carabao farms",
+            "The 'green banks of a murmuring lagoon' and 'secular forests'",
+            "The sugar cane plantations and sugar mills",
+            "The town plaza and Catholic church",
+          ],
+          ans: 1,
+          exp: "Rizal vividly describes the 'green banks of a murmuring lagoon' and 'secular forests,' highlighting the picturesque environment that shaped his childhood.",
+        },
+        {
+          lesson: "L7",
+          q: "'Al Niño Jesus' (To The Child Jesus) was written when Rizal was how old?",
+          opts: ["Age 12", "Age 13", "Age 14", "Age 15"],
+          ans: 2,
+          exp: "The poem 'Al Niño Jesus' was written by Rizal during his student days when he was 14 years old.",
+        },
+        {
+          lesson: "L7",
+          q: "What does the rhetorical question in 'Al Niño Jesus' about Christ being a 'shepherd' rather than a 'president' reflect?",
+          opts: [
+            "Rizal's early critique of the Catholic Church",
+            "Rizal's early awareness of leadership as service, a theme that would resonate in his later works",
+            "Rizal's political ambition to become a leader",
+            "Rizal's preference for pastoral life over urban existence",
+          ],
+          ans: 1,
+          exp: "The rhetorical question about Christ's choice to be a shepherd rather than a 'president' reflects Rizal's early awareness of leadership as service, a theme that would resonate in his later works.",
+        },
+        {
+          lesson: "L7",
+          q: "What metrical structure does the poem 'Through Education Our Motherland Receives Light' use?",
+          opts: [
+            "Sonnet (14 lines, ABAB CDCD)",
+            "Octava real (8 lines, ABABABCC)",
+            "Tercets (3-line stanzas, ABA)",
+            "Quatrains (4 lines, ABBA)",
+          ],
+          ans: 1,
+          exp: "The poem adheres to the octava real structure, with eight lines and alternating rhymes (ABABABCC). This style was common in Spanish poetry during Rizal's time.",
+        },
+        {
+          lesson: "L7",
+          q: "Who translated 'Through Education Our Motherland Receives Light' into English?",
+          opts: [
+            "Nick Joaquin",
+            "Hermenegildo Cruz",
+            "Frank Laubach",
+            "Ambeth Ocampo",
+          ],
+          ans: 2,
+          exp: "The poem 'Through Education Our Motherland Receives Light' was translated by Frank Laubach.",
+        },
+        {
+          lesson: "L7",
+          q: "In 'Through Education Our Motherland Receives Light,' Rizal identifies how many key benefits of wise or prudent education?",
+          opts: [
+            "Two key benefits",
+            "Three key benefits",
+            "Four key benefits",
+            "Five key benefits",
+          ],
+          ans: 1,
+          exp: "Rizal identified three key benefits: (1) creating educated youth to steer the country toward progress, (2) directing youth toward virtue and rectitude, (3) producing enlightened individuals who elevate national prestige and honor.",
+        },
+        {
+          lesson: "L7",
+          q: "In 'The Intimate Alliance Between Religion and Good Education,' what metaphor does Rizal use to describe the relationship between education and religion?",
+          opts: [
+            "Education is like a lighthouse guiding ships; religion is the sea",
+            "Education is like an ivy climbing the elm (Religion); without Religion, it withers",
+            "Education is like a river fed by Religion's spring waters",
+            "Education is like a student and religion is the teacher",
+          ],
+          ans: 1,
+          exp: "The poem uses the metaphor of climbing ivy (Education) and the elm (Religion) — without Religion's support, Education would wither and become impotent.",
+        },
+        {
+          lesson: "L7",
+          q: "What three key aspects of Rizal's early literary development does 'Mi Primera Inspiracion' reveal about its structure?",
+          opts: [
+            "Use of allegory, political commentary, and historical reference",
+            "Nature imagery, sensory details, and rhetorical questions (also personification and symbolism)",
+            "Epic storytelling, dialogue, and dramatic tension",
+            "Religious devotion, spiritual metaphor, and patriotic symbolism",
+          ],
+          ans: 1,
+          exp: "The poem reveals: (1) nature imagery — flowers, birds, and natural elements; (2) sensory details engaging multiple senses; (3) rhetorical questions to build anticipation; plus personification and symbolism.",
+        },
+
+        // ── LESSON 8: UST (25 questions) ──
+        {
+          lesson: "L8",
+          q: "When did Rizal enroll at the University of Santo Tomas (UST)?",
+          opts: ["1875", "1876", "1877", "1878"],
+          ans: 2,
+          exp: "Rizal enrolled at UST in 1877 after graduating sobresaliente from Ateneo Municipal.",
+        },
+        {
+          lesson: "L8",
+          q: "What course did Rizal initially take at UST before shifting to Medicine?",
+          opts: ["Law", "Theology", "Philosophy and Letters", "Engineering"],
+          ans: 2,
+          exp: "Rizal initially studied Philosophy and Letters (1877–1878) at UST before shifting to Medicine.",
+        },
+        {
+          lesson: "L8",
+          q: "What were the two key factors that influenced Rizal's shift to Medicine at UST?",
+          opts: [
+            "His father's advice and his desire to work in Europe",
+            "Father Ramon's advice to pursue medicine and Rizal's desire to cure his mother's failing eyesight",
+            "His brother Paciano's influence and a scholarship offered by the Jesuits",
+            "His admiration for European doctors and advice from Father Sanchez",
+          ],
+          ans: 1,
+          exp: "Rizal's shift to Medicine was influenced by: (1) Father Ramon's advice to pursue medicine, and (2) Rizal's desire to cure his mother's failing eyesight.",
+        },
+        {
+          lesson: "L8",
+          q: "How did Rizal's academic performance at UST compare to his performance at Ateneo?",
+          opts: [
+            "It was equally excellent — he earned 'Excellent' in all subjects",
+            "It was better — he won more literary prizes at UST",
+            "It was notably different — more mediocre, with a mix of excellent, good, and fair marks",
+            "It was identical — he maintained a consistent record in both institutions",
+          ],
+          ans: 2,
+          exp: "Rizal's academic performance at UST was notably different from his stellar record at Ateneo — scholastic records from 1878 to 1882 reveal a more mediocre performance.",
+        },
+        {
+          lesson: "L8",
+          q: "What were Rizal's grades during his first year of Medicine (1878–1879) at UST?",
+          opts: [
+            "Excellent in all subjects",
+            "Ranging from Fair to Excellent",
+            "Consistently Good",
+            "Very Good in all subjects",
+          ],
+          ans: 1,
+          exp: "In 1878–1879 (First Year Medicine), Rizal's grades ranged from Fair to Excellent.",
+        },
+        {
+          lesson: "L8",
+          q: "What was the primary reason for Rizal's 'misalignment with vocation' at UST?",
+          opts: [
+            "He was too focused on writing novels to study Medicine",
+            "Medicine was not Rizal's true calling — his passion lay in literature and arts",
+            "He was physically unwell and could not concentrate",
+            "He disagreed with his professors on medical philosophy",
+          ],
+          ans: 1,
+          exp: "Medicine was not Rizal's true calling. His grades in medical subjects were generally average, indicating a lack of passion or aptitude for the field.",
+        },
+        {
+          lesson: "L8",
+          q: "What contrast in teaching styles did Rizal notice between Ateneo (Jesuit) and UST (Dominican)?",
+          opts: [
+            "Ateneo used corporal punishment; UST used the ratio studiorum",
+            "Ateneo professors were more encouraging and understanding; UST used obsolete and repressive teaching methods",
+            "Ateneo taught in Tagalog; UST taught exclusively in Latin",
+            "Ateneo focused on religion; UST focused on science",
+          ],
+          ans: 1,
+          exp: "The contrast between Jesuit discipline at Ateneo (where professors were more encouraging and understanding) and UST's obsolete and repressive teaching methods contributed to Rizal's dissatisfaction.",
+        },
+        {
+          lesson: "L8",
+          q: "What example did Rizal give of UST's lack of practical learning in the sciences?",
+          opts: [
+            "Students had to memorize textbooks without ever entering a laboratory",
+            "Physics equipment was kept locked in display cabinets, depriving students of hands-on experience",
+            "Medical students practiced on wooden mannequins instead of real patients",
+            "Mathematics was taught without the use of any physical tools or instruments",
+          ],
+          ans: 1,
+          exp: "Rizal criticized the lack of practical learning, particularly in physics, where laboratory equipment was kept locked away in display cabinets, depriving students of hands-on experience.",
+        },
+        {
+          lesson: "L8",
+          q: "What derogatory terms did Spanish and mestizo students use to refer to Filipino students at UST?",
+          opts: [
+            "Naturales or Filipinos",
+            "Indio or chongo",
+            "Indígena or mestizo",
+            "Principalia or ilustrado",
+          ],
+          ans: 1,
+          exp: "Filipino students faced derogatory treatment, being referred to as indio or chongo by Spanish and mestizo students.",
+        },
+        {
+          lesson: "L8",
+          q: "How did Rizal and his Filipino peers retaliate against their Spanish and mestizo tormentors at UST?",
+          opts: [
+            "They filed formal complaints with the school rector",
+            "They called their detractors kastila or bangus",
+            "They organized peaceful protests and marches",
+            "They published anonymous pamphlets criticizing the Spanish",
+          ],
+          ans: 1,
+          exp: "Rizal and his peers retaliated by calling their detractors kastila or bangus.",
+        },
+        {
+          lesson: "L8",
+          q: "Where was Rizal wounded during a skirmish between Filipino and Spanish students?",
+          opts: [
+            "At the University of Santo Tomas campus",
+            "At the Manila Cathedral",
+            "At Escolta, Manila",
+            "At Intramuros, Manila",
+          ],
+          ans: 2,
+          exp: "On one occasion, Rizal was even wounded during a skirmish between Filipino and Spanish students at Escolta, Manila.",
+        },
+        {
+          lesson: "L8",
+          q: "What was the name of the secret society Rizal founded at UST in 1880?",
+          opts: [
+            "Liga Filipina",
+            "Compañerismo (Comradeship)",
+            "Katipunan ng mga Kababayan",
+            "Sociedad de los Estudiantes Filipinos",
+          ],
+          ans: 1,
+          exp: "To foster unity among Filipino students, Rizal founded a secret society called Compañerismo (Comradeship) in 1880.",
+        },
+        {
+          lesson: "L8",
+          q: "What did members of Compañerismo call themselves and what was the inspiration for this name?",
+          opts: [
+            "'Brothers of Rizal,' inspired by José Rizal's leadership",
+            "'Companions of Jehu,' inspired by the Jewish patriot general Jehu",
+            "'Sons of Laguna,' inspired by their shared provincial roots",
+            "'Knights of the Pen,' inspired by their literary pursuits",
+          ],
+          ans: 1,
+          exp: "Members called themselves 'Companions of Jehu,' inspired by the Jewish patriot general Jehu.",
+        },
+        {
+          lesson: "L8",
+          q: "Who served as secretary of Compañerismo?",
+          opts: [
+            "Paciano Rizal",
+            "Manuel Xerez Burgos",
+            "Galicano Apacible",
+            "Antonio Lopez-Rizal",
+          ],
+          ans: 2,
+          exp: "Rizal served as the leader of Compañerismo, with Galicano Apacible as secretary.",
+        },
+        {
+          lesson: "L8",
+          q: "What three distractions of youth affected Rizal's studies at UST?",
+          opts: [
+            "Novel writing, medical research, and political meetings",
+            "Fascination with women, social activities/parties, and gang fights",
+            "Study of languages, travel, and religious activities",
+            "Painting, fencing, and social clubs",
+          ],
+          ans: 1,
+          exp: "Rizal's time in Manila exposed him to various distractions: he became fascinated with women, participated in social activities and parties, and even took part in gang fights.",
+        },
+        {
+          lesson: "L8",
+          q: "Which women was Rizal fascinated with during his UST years?",
+          opts: [
+            "Leonor Rivera only",
+            "Nelly Boustead and Consuelo Ortiga",
+            "Segundina Katigbak, Leonor Valenzuela, and Leonor Rivera",
+            "Josephine Bracken and Leonor Rivera",
+          ],
+          ans: 2,
+          exp: "He became fascinated with women, including Segundina Katigbak and later Leonor Valenzuela and Leonor Rivera.",
+        },
+        {
+          lesson: "L8",
+          q: "'A La Juventud Filipina' was written when Rizal was how old, and in what year?",
+          opts: [
+            "Age 16, in 1877",
+            "Age 17, in 1878",
+            "Age 18, in 1879",
+            "Age 19, in 1880",
+          ],
+          ans: 2,
+          exp: "'A La Juventud Filipina' was written when Rizal was only 18 years old, in 1879.",
+        },
+        {
+          lesson: "L8",
+          q: "What prize did 'A La Juventud Filipina' win in the 1879 literary contest?",
+          opts: [
+            "First prize with a gold medal",
+            "Grand prize with a silver quill",
+            "Second prize with an honorable mention",
+            "The prize was denied due to racial bias",
+          ],
+          ans: 1,
+          exp: "The poem won the grand prize in the 1879 literary contest held by the Liceo Artistico Literario de Manila, earning him a silver quill as recognition for his poetic talent.",
+        },
+        {
+          lesson: "L8",
+          q: "What is historically significant about 'A La Juventud Filipina' regarding Spanish authorities?",
+          opts: [
+            "It was the first Filipino poem written in Tagalog to be officially recognized",
+            "It was the first great Spanish poem written by a Filipino to be recognized by Spanish authorities",
+            "It was the first poem to openly criticize the Spanish colonial government",
+            "It was the first Filipino poem translated into Latin for the Vatican",
+          ],
+          ans: 1,
+          exp: "'A La Juventud Filipina' was the first great Spanish poem written by a Filipino and recognized by Spanish authorities.",
+        },
+        {
+          lesson: "L8",
+          q: "How did Rizal's use of 'Mi Patria' (My Motherland) in 'A La Juventud Filipina' express his nascent nationalism?",
+          opts: [
+            "The Spanish jury and Rizal both agreed it referred to Spain",
+            "The Spanish jury interpreted it as referring to Spain, while Rizal intended it to mean the Philippines",
+            "Rizal explicitly stated in the poem that it referred to the Philippines, angering the Spanish jury",
+            "Both the Spanish jury and Filipino readers unanimously understood it as referring to the Philippines",
+          ],
+          ans: 1,
+          exp: "Rizal's use of 'Mi Patria' was subtle yet powerful: the Spanish jury interpreted 'Patria' as Spain, while Rizal intended it to mean the Philippines — making him the first Filipino to explicitly call the country his motherland.",
+        },
+        {
+          lesson: "L8",
+          q: "In 'A La Juventud Filipina,' what three challenges does Rizal address to Filipino youth?",
+          opts: [
+            "Learn Spanish, become Catholic, and serve the King",
+            "Study in Europe, write in Spanish, and join the priesthood",
+            "Cultivate talents in the arts, develop knowledge in the sciences, and look forward and break their chain of bondage",
+            "Join the government, fight the friars, and establish a republic",
+          ],
+          ans: 2,
+          exp: "Rizal challenges Filipino youth to: (1) cultivate their talents in the arts, (2) develop their knowledge of the sciences, and (3) look forward and break their chain of bondage.",
+        },
+        {
+          lesson: "L8",
+          q: "What is 'El Consejo de los Dioses' and who are the three writers featured in it?",
+          opts: [
+            "A short story about Filipino gods; featuring Bathala, Apolaki, and Amihan",
+            "A one-act allegorical play featuring Homer, Virgil, and Cervantes competing for immortality",
+            "An epic poem about Filipino heroes; featuring Lapu-Lapu, Tupas, and Dagohoy",
+            "A two-act drama about Filipino writers; featuring Balagtas, del Pilar, and Lopez-Jaena",
+          ],
+          ans: 1,
+          exp: "El Consejo de los Dioses is a one-act allegorical play where Olympian gods select the most deserving literary figure for immortality among Homer, Virgil, and Cervantes.",
+        },
+        {
+          lesson: "L8",
+          q: "What injustice did Rizal face regarding 'El Consejo de los Dioses' despite winning first prize?",
+          opts: [
+            "The prize money was withheld by the Ateneo administration",
+            "Racial bias led to the grand prize being awarded to a Spaniard instead of Rizal",
+            "The colonial government banned the play from being performed",
+            "The Spanish authorities forced Rizal to revise the ending to favor European writers",
+          ],
+          ans: 1,
+          exp: "Despite winning first prize in the Liceo Artistico Literario's contest, racial bias led to the grand prize being awarded to a Spaniard instead of Rizal.",
+        },
+        {
+          lesson: "L8",
+          q: "What was the central message of 'A Filipinas' (To the Philippines, February 1880)?",
+          opts: [
+            "A criticism of Spanish colonial rule using the metaphor of a sleeping goddess",
+            "A sonnet praising the Philippines' natural beauty and encouraging Filipino artists to exalt the Philippines",
+            "A plea to Spain to grant the Philippines independence",
+            "A love poem comparing the beauty of the Philippines to a Filipino woman",
+          ],
+          ans: 1,
+          exp: "'A Filipinas' serves two main purposes: (1) to praise the beauty of the Philippines, depicting it as a paradise, and (2) to encourage Filipino artists to 'exalt the Philippines.'",
+        },
+        {
+          lesson: "L8",
+          q: "How do Rizal's UST experiences — racial discrimination, student activism, and critique of the colonial system — relate to his later literary works?",
+          opts: [
+            "They discouraged him from writing about Philippine society",
+            "They motivated him to study medicine more seriously",
+            "They shaped his nationalist ideas and laid the groundwork for his later writings and advocacy for Philippine independence",
+            "They caused him to abandon nationalistic themes in favor of purely literary ones",
+          ],
+          ans: 2,
+          exp: "Rizal's UST experiences shaped his nationalist ideas. His leadership among Filipino students demonstrated his early commitment to reform and equality — these formative years laid the groundwork for his later writings and advocacy for Philippine independence.",
+        },
+      ];
+
+      let activeQuestions = [...allQuestions];
+      let score = 0;
+      let answered = 0;
+
+      function filterQuiz(filter, btn) {
+        document
+          .querySelectorAll(".filter-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        if (filter === "all") activeQuestions = [...allQuestions];
+        else activeQuestions = allQuestions.filter((q) => q.lesson === filter);
+        buildQuiz();
+      }
+
+      function buildQuiz() {
+        const container = document.getElementById("questionsContainer");
+        container.innerHTML = "";
+        score = 0;
+        answered = 0;
+        updateProgress();
+        document.getElementById("resultsPanel").classList.remove("show");
+
+        activeQuestions.forEach((q, i) => {
+          const card = document.createElement("div");
+          card.className = "question-card";
+          card.id = `qcard-${i}`;
+          card.style.animationDelay = Math.min(i * 0.03, 0.5) + "s";
+
+          const letters = ["A", "B", "C", "D"];
+          const optsHtml = q.opts
+            .map(
+              (opt, j) =>
+                `<button class="option-btn" onclick="answer(${i}, ${j})" id="opt-${i}-${j}">
+        <span class="letter">${letters[j]}</span>
+        <span>${opt}</span>
+      </button>`,
+            )
+            .join("");
+
+          card.innerHTML = `
+      <div class="q-num">Question ${i + 1} of ${activeQuestions.length} · Lesson ${q.lesson === "L5L6" ? "5/6" : q.lesson === "L7" ? "7" : "8"}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options">${optsHtml}</div>
+      <div class="feedback" id="fb-${i}"></div>
+    `;
+          container.appendChild(card);
+        });
+      }
+
+      function answer(qi, chosen) {
+        const q = activeQuestions[qi];
+        q.opts.forEach((_, j) => {
+          const btn = document.getElementById(`opt-${qi}-${j}`);
+          btn.disabled = true;
+          if (j === q.ans) btn.classList.add("correct");
+          if (j === chosen && chosen !== q.ans) btn.classList.add("wrong");
+        });
+
+        const card = document.getElementById(`qcard-${qi}`);
+        const fb = document.getElementById(`fb-${qi}`);
+        const isCorrect = chosen === q.ans;
+
+        if (isCorrect) {
+          score++;
+          card.classList.add("answered-correct");
+          fb.className = "feedback correct show";
+          fb.innerHTML = `✓ Correct! ${q.exp}`;
+        } else {
+          card.classList.add("answered-wrong");
+          fb.className = "feedback wrong show";
+          fb.innerHTML = `✗ Incorrect. ${q.exp}`;
+        }
+
+        answered++;
+        updateProgress();
+
+        if (answered === activeQuestions.length) {
+          setTimeout(showResults, 600);
+        }
+      }
+
+      function updateProgress() {
+        const total = activeQuestions.length;
+        const pct = total ? (answered / total) * 100 : 0;
+        document.getElementById("progressFill").style.width = pct + "%";
+        document.getElementById("progressText").textContent =
+          `Answered: ${answered} of ${total}`;
+        document.getElementById("scoreText").textContent =
+          `Score: ${score} / ${answered}`;
+      }
+
+      function showResults() {
+        const panel = document.getElementById("resultsPanel");
+        panel.classList.add("show");
+        const total = activeQuestions.length;
+        document.getElementById("finalScore").textContent = `${score}/${total}`;
+        const pct = total ? (score / total) * 100 : 0;
+
+        let grade, desc;
+        if (pct >= 96) {
+          grade = "Excellent — 1.0";
+          desc = "Outstanding mastery of Rizal's life and works!";
+        } else if (pct >= 91) {
+          grade = "Superior — 1.25";
+          desc = "Excellent understanding of the material.";
+        } else if (pct >= 86) {
+          grade = "Very Good — 1.5";
+          desc = "Strong grasp of Rizal's formative years.";
+        } else if (pct >= 81) {
+          grade = "Good — 1.75";
+          desc = "Good understanding. Review a few more details.";
+        } else if (pct >= 76) {
+          grade = "Satisfactory — 2.0";
+          desc = "Satisfactory. Review the notes and retake!";
+        } else if (pct >= 71) {
+          grade = "Fair — 2.25";
+          desc = "Fair. More review is recommended.";
+        } else if (pct >= 60) {
+          grade = "Passing — 2.5–3.0";
+          desc = "You passed, but thorough review is needed.";
+        } else {
+          grade = "Needs Improvement";
+          desc = "Please review the study notes carefully and try again.";
+        }
+
+        document.getElementById("gradeText").textContent = grade;
+        document.getElementById("gradeDesc").textContent = desc;
+        panel.scrollIntoView({ behavior: "smooth" });
+      }
+
+      function resetQuiz() {
+        buildQuiz();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function showSection(id, btn) {
+        document
+          .querySelectorAll(".section")
+          .forEach((s) => s.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+        document
+          .querySelectorAll(".nav-btn")
+          .forEach((b) => b.classList.remove("active"));
+        if (btn) btn.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Initialize
+      buildQuiz();
+    </script>
+  </body>
+</html>
